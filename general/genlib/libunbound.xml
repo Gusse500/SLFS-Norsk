@@ -39,6 +39,7 @@
       </listitem>
     </itemizedlist>
 
+<!--
     <bridgehead renderas="sect3">Ytterligere nedlastinger</bridgehead>
     <itemizedlist spacing="compact">
       <listitem>
@@ -48,6 +49,7 @@
         </para>
       </listitem>
     </itemizedlist>
+-->
 
     <bridgehead renderas="sect3">libunbound Avhengigheter</bridgehead>
 
@@ -70,11 +72,14 @@
   <sect2 role="installation">
     <title>Installasjon av libunbound</title>
 
+<!--
     <para>
       Gjør pakken kompatibel med OpenSSL-4 ved å installere en oppdatering:
     </para>
 
-<screen><userinput remap="pre">patch -Np1 -i ../libunbound-&libunbound-version;-openssl4-1.patch</userinput></screen>
+<screen><userinput
+  remap="pre">patch -Np1 -i ../libunbound-&libunbound-version;-openssl4-1.patch</userinput></screen>
+-->
 
     <para>
       Installer libunbound ved å kjøre følgende kommandoer:
