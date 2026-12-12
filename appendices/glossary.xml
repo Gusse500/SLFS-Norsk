@@ -356,6 +356,17 @@
       </glossdef>
     </glossentry>
 
+    <glossentry id="gPURL">
+      <glossterm>
+        <acronym>PURL</acronym>
+      </glossterm>
+      <glossdef>
+        <para>
+          Pakke URL
+        </para>
+      </glossdef>
+    </glossentry>
+
     <glossentry id="gRAM">
       <glossterm>
         <acronym>RAM</acronym>
@@ -374,6 +385,17 @@
       <glossdef>
         <para>
           Kun Lesbart minne
+        </para>
+      </glossdef>
+    </glossentry>
+
+    <glossentry id="gSBOM">
+      <glossterm>
+        <acronym>SBOM</acronym>
+      </glossterm>
+      <glossdef>
+        <para>
+          Programvareliste
         </para>
       </glossdef>
     </glossentry>

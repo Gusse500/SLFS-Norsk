@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect2 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../../general.ent">
+  %general-entities;
+
+  <!ENTITY python-sbom-download "https://files.pythonhosted.org/packages/source/p/python-sbom/python_sbom-&python-sbom-version;.tar.gz">
+]>
+
+  <sect2 id="python-sbom" xreflabel="python-sbom-&python-sbom-version;">
+
+    <title>python-sbom-&python-sbom-version;</title>
+
+    <indexterm zone="python-sbom">
+      <primary sortas="a-python-sbom">python-sbom</primary>
+    </indexterm>
+
+    <sect3 role="package">
+      <title>Introduksjon til python-sbom modulen</title>
+
+      <para>
+        python-sbom modulen kan brukes til å integrere en SBOM inn i python wheeler.
+      </para>
+
+      <itemizedlist spacing="compact">
+        <listitem>
+          <para>
+            Nedlasting: <ulink url="&python-sbom-download;"/>
+          </para>
+        </listitem>
+      </itemizedlist>
+
+      <bridgehead renderas="sect4">python-sbom Avhengigheter</bridgehead>
+
+      <bridgehead renderas="sect5">Påkrevd</bridgehead>
+      <para role='required'>
+        <ulink url='&pydep;hatch-fancy-pypi-readme'>hatch-fancy-pypi-readme</ulink>,
+        <ulink url='&pydep;hatch-vcs'>hatch_vcs</ulink>,
+        <ulink url='&pydep;hatchling'>hatchling</ulink>,
+        <xref linkend="installer"/>,
+        <xref linkend="packageurl-python"/>,
+        and <xref linkend="zipremove"/>
+      </para>
+
+    </sect3>
+
+    <sect3 role="installation">
+      <title>Installasjon av python-sbom</title>
+
+      <para>Bygg modulen:</para>
+
+      &build-wheel;
+
+      <para>
+        Nå, som &root; bruker:
+      </para>
+
+<screen role="root"><userinput>&install-wheel; python-sbom</userinput></screen>
+
+    </sect3>
+
+    <sect3 role="commands">
+      &pip3-cmd-explain;
+    </sect3>
+
+    <sect3 role="content">
+      <title>Innhold</title>
+
+      <segmentedlist>
+        <segtitle>Installerte Programmer</segtitle>
+        <segtitle>Installerte Biblioteker</segtitle>
+        <segtitle>Installerte Mapper</segtitle>
+
+        <seglistitem>
+          <seg>Ingen</seg>
+          <seg>Ingen</seg>
+          <seg>
+            /usr/lib/python&python3-majorver;/site-packages/python_sbom og
+            /usr/lib/python&python3-majorver;/site-packages/python_sbom-&python-sbom-version;.dist-info
+          </seg>
+        </seglistitem>
+      </segmentedlist>
+
+    </sect3>
+
+  </sect2>
