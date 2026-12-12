@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect2 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../../general.ent">
+  %general-entities;
+
+  <!ENTITY zipremove-download "https://files.pythonhosted.org/packages/source/z/zipremove/zipremove-&zipremove-version;.tar.gz">
+]>
+
+  <sect2 id="zipremove" xreflabel="zipremove-&zipremove-version;">
+
+    <title>zipremove-&zipremove-version;</title>
+
+    <indexterm zone="zipremove">
+      <primary sortas="a-zipremove">zipremove</primary>
+    </indexterm>
+
+    <sect3 role="package">
+      <title>Introduksjon til zipremove modulen</title>
+
+      <para>
+        Zipremove modulen utvider Pythons native zipfile modul med fjerningsrelaterte muligheter.
+      </para>
+
+      <itemizedlist spacing="compact">
+        <listitem>
+          <para>
+            Nedlasting: <ulink url="&zipremove-download;"/>
+          </para>
+        </listitem>
+      </itemizedlist>
+
+    </sect3>
+
+    <sect3 role="installation">
+      <title>Installasjon av zipremove</title>
+
+      <para>Build the module:</para>
+
+      &build-wheel;
+
+      <para>
+        Nå, som &root; bruker:
+      </para>
+
+<screen role="root"><userinput>&install-wheel; zipremove</userinput></screen>
+
+    </sect3>
+
+    <sect3 role="commands">
+      &pip3-cmd-explain;
+    </sect3>
+
+    <sect3 role="content">
+      <title>Innhold</title>
+
+      <segmentedlist>
+        <segtitle>Installerte Programmer</segtitle>
+        <segtitle>Installerte Biblioteker</segtitle>
+        <segtitle>Installerte Mapper</segtitle>
+
+        <seglistitem>
+          <seg>Ingen</seg>
+          <seg>Ingen</seg>
+          <seg>
+            /usr/lib/python&python3-majorver;/site-packages/zipremove og
+            /usr/lib/python&python3-majorver;/site-packages/zipremove-&zipremove-version;.dist-info
+          </seg>
+        </seglistitem>
+      </segmentedlist>
+
+    </sect3>
+
+  </sect2>
