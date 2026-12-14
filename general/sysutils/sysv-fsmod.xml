@@ -4,23 +4,26 @@
   <!ENTITY % general-entities SYSTEM "../../general.ent">
   %general-entities;
 
-  <!ENTITY s4-3b1-pc7300-download "https://github.com/dgesswein/s4-3b1-pc7300/archive/&s4-3b1-pc7300-version;/s4-3b1-pc7300-&s4-3b1-pc7300-version;.tar.gz">
+  <!ENTITY sysv-fsmod-root
+    "https://github.com/glfs-book/sysv-fsmod/archive">
+  <!ENTITY sysv-fsmod-download
+    "&sysv-fsmod-root;/&sysv-fsmod-version;/sysv-fsmod-&sysv-fsmod-version;.tar.gz">
 ]>
 
-<sect1 id="s4-3b1-pc7300" xreflabel="s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;">
-  <?dbhtml filename="s4-3b1-pc7300.html"?>
+<sect1 id="sysv-fsmod" xreflabel="SysV-FSMod-&sysv-fsmod-version;">
+  <?dbhtml filename="sysv-fsmod.html"?>
 
-  <title>s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;</title>
+  <title>SysV-FSMod-&sysv-fsmod-version;</title>
 
-  <indexterm zone="s4-3b1-pc7300">
-    <primary sortas="a-s4-3b1-pc7300">s4-3b1-pc7300</primary>
+  <indexterm zone="sysv-fsmod">
+    <primary sortas="a-sysv-fsmod">SysV-FSMod</primary>
   </indexterm>
 
   <sect2 role="package">
-    <title>Introduksjon til s4-3b1-pc7300</title>
+    <title>Introduksjon til SysV-FSMod</title>
 
     <para>
-      Pakken s4-3b1-pc7300 inneholder en kjernemodul og diverse verktøy for å 
+      Pakken SysV-FSMod inneholder en kjernemodul og diverse verktøy for å
       støtte lesing og skriving til og fra CTIX og AT&amp;T 3B1 UNIX System 
       Programvareharddisker.
     </para>
@@ -28,125 +31,102 @@
     <itemizedlist spacing="compact">
       <listitem>
         <para>
-          Nedlasting: <ulink url="&s4-3b1-pc7300-download;"/>
-        </para>
-      </listitem>
-      <listitem>
-        <para>
-          Støttet kjerneversjon: &s4-kernel;.x
+          Nedlasting: <ulink url="&sysv-fsmod-download;"/>
         </para>
       </listitem>
     </itemizedlist>
-
-    <bridgehead renderas="sect3">Ytterligere Nedlastinger</bridgehead>
-    <itemizedlist spacing="compact">
-      <listitem>
-        <para>
-          Påkrevd oppdatering:
-          <ulink url="&dl-root;/s4-3b1-pc7300/s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;-build_fixes-&s4-kernel;-1.patch"/>
-        </para>
-      </listitem>
-    </itemizedlist>
-
-    <tip><para>
-      Oppdateringen ovenfor er for linux-&s4-kernel;.x. Hvis du har en annen 
-      kjerneversjon, bør du velge riktig oppdatering for den.
-      Se <ulink url="&dl-root;/s4-3b1-pc7300/">patch downloads</ulink> 
-      for en som støtter kjernen din. Kjerner eldre enn 6.18.x støttes ikke. 
-      Hvis du har en ny kjerne, kan det ta litt tid før det kommer en 
-      oppdatering for den. Oppstrøms er avviklet, og SysV fil systemdriveren i 
-      kjernen er borte, mens alle andre filsystemer går videre til nye og 
-      utviklende API-er. Det ser ut til at vi er en av de få offentlige 
-      ressursene, om ikke den eneste offentlige ressursen, som holder dette 
-      prosjektet oppdatert på nåværende API-er og C &amp; GCC standarder.
-    </para></tip>
 
   </sect2>
 
   <sect2 role="installation">
-    <title>Installasjon av s4-3b1-pc7300</title>
+    <title>Installasjon av SysV-FSMod</title>
 
-    <para>
-      Installer en oppdatering for å få biblioteket til å bli bygget som delt i 
-	  stedet for statisk, bygg kjernemodulen ubetinget, og få modulen til å 
-	  bruke oppdaterte grensesnitt og forventede operasjoner diktert av kjernen, 
-	  GCC og glibc:
+    <note><para>
+      Hvis kjernen som kjører for øyeblikket er en annen versjon enn målkjernen,
+      sannsynligvis som et resultat av å være i en chroot eller ikke har startet
+      på nytt etter en kjerneoppgradering ennå, vil bygging av kjernemodulene
+      føre til en byggefeil eller vil installere moduler for en kjerne som ikke
+      er målet. Standardvariabelen som kjernebyggesystemet bruker for å sjekke
+      for kjerneversjonen som skal brukes <command>uname -r</command>, etter tur
+      rapportering av kjerneversjonen av den kjørende vertskjernen og ikke
+      målet. Dette kan omgås ved å spesifisere
+      <envar>KERNEL_UNAME=&lt;x.x.x&gt;</envar> som vil overstyre
+      kjerneversjonen å bygge mot og installere til. Målkjerneversjonen må
+      allerede være bygget for at dette skal fungere. Hvis kjerneversjonen ikke
+      har et tredje siffer, som <literal>6.16</literal> istedenfor
+      <literal>6.16.1</literal>, legge til en <literal>.0</literal> på slutten,
+      som <literal>6.16.0</literal>. Det skal samsvare med versjonen som finnes
+      i <filename class="directory">/usr/lib/modules</filename>.
+    </para><para>
+      Hvis tilfellet ovenfor gjelder deg, enten du er i en chroot eller ikke har
+      restartet etter en kjerneoppgradering, spesifiser kjernemålet ved å
+      eksportere variabelen nå på forhånd for å unngå å måtte spesifisere den
+      for hver kommando:
     </para>
-
-<screen><userinput remap="pre">patch -Np1 -i ../s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;-build_fixes-&s4-kernel;-1.patch</userinput></screen>
-
-    <para>
-      Under visse forhold, kan ikke <envar>PWD</envar> evalueres, noe som fører 
-      til at kjernemodulen ikke kan installeres. Endre den til å bruke
-      <envar>CURDIR</envar> istedet:
-    </para>
-
-<screen><userinput remap="pre">sed -i 's/PWD/CURDIR/g' sysv/Makefile.daveb</userinput></screen>
+<screen><computeroutput>export KERNEL_UNAME=&lt;x.x.x&gt;</computeroutput></screen></note>
 
     <para>
       Kompiler kjernemodulen:
     </para>
 
-<screen><userinput>cd sysv &amp;&amp;
-make -f Makefile.daveb running</userinput></screen>
+    <screen><userinput>make modules</userinput></screen>
 
-    <tip><para>
-      Sørg for å kompilere denne kjernemodulen når du er startet opp i LFS 
-      systemet ditt, eller hvis den er i en chroot, ha samme kjerneversjon som 
-      du bygde for målet som på verten. Ellers vil ikke mapper som antas å 
-      eksistere bli funnet, og byggeprosessen vil mislykkes.
-    </para></tip>
+    <note><para>
+      Kildekoden du bygger kjernen fra må være på samme plassering som du bygger
+      kjernen. For eksempel, hvis du bygger kjernen i
+      <filename class="directory">/sources/linux-6.16.1</filename>, kildenkoden
+      bør forbli der og må ikke slettes før 3. parts
+      moduler er bygget. Noen Linux distribusjoner kommer rundt dette ved å
+      installere utviklingsfiler i <filename
+      class="directory">/usr/src</filename>, men det er utenfor rammen for
+      denne boken.
+    </para></note>
 
     <para>
       Installer nå kjernemodulen som &root; bruker:
     </para>
 
-<screen role="root"><userinput>make -f Makefile.daveb run_install</userinput></screen>
+<screen role="root"><userinput>make modules_install</userinput></screen>
 
     <important>
       <para>
-        Når du oppdaterer kjernen, må du også installere denne kjernemodulen 
-        på nytt.
+        Når du bygger om/oppgraderer kjernen, må du også installere på
+        kjernemodulene på nytt.
       </para>
-
       <para>
-        Dette er fordi det er lim når kjernemoduler bygges. Dette limet spiller 
-        ikke så stor rolle med førstepartsmoduler (moduler i kjernens kildetre) 
-        ettersom modulene oppdateres samtidig som kjernen oppdateres. På det 
-        tidspunktet er det nytt lim som holder dem sammen. Men når det gjelder 
-        tredjepartsmoduler, oppdateres de ikke når kjernen oppdateres, så dette 
-        limet tredjepartsmodulene hadde på kjernen brytes sammen. Dette fører 
-        til ødelagte kjernemoduler. Dette gjelder også hvis du forblir på samme 
-        kjerneversjon, men endrer noen alternativer, dette kan også bryte 
-        limet.
+        Kjernemoduler er installert i en versjonert mappe som, når de
+        er bygget mot en annen kjerneversjon, ikke lenger vil matche
+        oppstartet kjerneversjon og kan ikke brukes. Videre er det lim
+        bygget, slik at eventuelle endringer i kjernen kan bryte det limet. For
+        kjernemoduler i Linux kildetreet, kjent som førstepartsmoduler, de
+        oppdateres og gjenoppbygges ved siden av kjernen, slik at problemer ikke
+        kjøres for førstepartsmoduler. Tredjepartsmoduler er imidlertid ikke
+        dette og må oppdateres/bygges om.
       </para>
-
       <para>
-        Sørg for at du bruker den nye kjernen og at du har kjernekildekoden du 
-        bygde fra når du installerer driveren på nytt. Ellers vil ikke driveren 
-        kunne installeres.
+        Hvis du oppdaterte eller endret kjernen (via forskjellige alternativer)
+        hvor modulen ble bygget mot den, må du installere modulen på nytt.
       </para>
     </important>
 
     <para>
-      Installer nå userland verktøyene for s4-3b1-pc7300 ved å kjøre følgende 
-      kommandoer:
+      Hvis du har satt <envar>KERNEL_UNAME</envar> variabelen, fjern den nå:
     </para>
 
-<screen><userinput>cd .. &amp;&amp;
-make CC="cc -std=gnu17"</userinput></screen>
+    <screen><computeroutput>unset KERNEL_UNAME</computeroutput></screen>
+
+    <para>
+      Nå installer SysV-FSMod userland verktøyene
+      ved å kjøre følgende kommando:
+    </para>
+
+    <screen><userinput>make bin</userinput></screen>
 
     <para>
       Nå, som &root; bruker:
     </para>
 
-<screen role="root"><userinput>install -vDm755 s4date s4disk s4dump s4export s4fs s4fsck \
-                s4import s4merge s4mkfs s4test s4vol      \
-                                -t /usr/bin/             &amp;&amp;
-install -vDm644 s4d.h s4fixed.h -t /usr/include/         &amp;&amp;
-install -vDm755 libs4.so        -t /usr/lib/             &amp;&amp;
-ln -svf         libs4.so           /usr/lib/libs4.so.0   &amp;&amp;
-ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
+<screen role="root"><userinput>make PREFIX=/usr install</userinput></screen>
 
   </sect2>
 
@@ -184,7 +164,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             er en SVR2 <command>date</command> som starter i 2000
             istedenfor 1900
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4date">
+          <indexterm zone="sysv-fsmod s4date">
             <primary sortas="b-s4date">s4date</primary>
           </indexterm>
         </listitem>
@@ -196,7 +176,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             er et verktøy for å inspisere volumbilder
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4disk">
+          <indexterm zone="sysv-fsmod s4disk">
             <primary sortas="b-s4disk">s4disk</primary>
           </indexterm>
         </listitem>
@@ -209,7 +189,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             er en hex/ascii dumper innstilt for dumping av volum og FS 
             filer
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4dump">
+          <indexterm zone="sysv-fsmod s4dump">
             <primary sortas="b-s4dump">s4dump</primary>
           </indexterm>
         </listitem>
@@ -221,7 +201,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             eksporterer FSer fra volumer til en monterbar bildefil
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4export">
+          <indexterm zone="sysv-fsmod s4export">
             <primary sortas="b-s4export">s4export</primary>
           </indexterm>
         </listitem>
@@ -233,7 +213,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             er et verktøy for å utforske FS bildefiler
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4fs">
+          <indexterm zone="sysv-fsmod s4fs">
             <primary sortas="b-s4fs">s4fs</primary>
           </indexterm>
         </listitem>
@@ -246,7 +226,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             er en SVR2 <command>fsck</command> modifisert for å fungere på et 
             mulig byte-swapped FS bilde
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4fsck">
+          <indexterm zone="sysv-fsmod s4fsck">
             <primary sortas="b-s4fsck">s4fsck</primary>
           </indexterm>
         </listitem>
@@ -258,7 +238,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             slår sammen et FS bilde til en volumfil
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4import">
+          <indexterm zone="sysv-fsmod s4import">
             <primary sortas="b-s4import">s4import</primary>
           </indexterm>
         </listitem>
@@ -271,7 +251,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             slår sammen flere volumbilder til ett, 
             blokk for blokk
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4merge">
+          <indexterm zone="sysv-fsmod s4merge">
             <primary sortas="b-s4merge">s4merge</primary>
           </indexterm>
         </listitem>
@@ -284,7 +264,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             er en SVR2 <command>mkfs</command>, modifisert for å generere en fil 
             og behandle byte-swapping
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4mkfs">
+          <indexterm zone="sysv-fsmod s4mkfs">
             <primary sortas="b-s4mkfs">s4mkfs</primary>
           </indexterm>
         </listitem>
@@ -296,7 +276,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             er et filsysteminformasjonsverktøy og et testprogram for libs4
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4test">
+          <indexterm zone="sysv-fsmod s4test">
             <primary sortas="b-s4test">s4test</primary>
           </indexterm>
         </listitem>
@@ -308,7 +288,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             er et verktøy for avansert manipulering av 3B1 volumbilder
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4vol">
+          <indexterm zone="sysv-fsmod s4vol">
             <primary sortas="b-s4vol">s4vol</primary>
           </indexterm>
         </listitem>
@@ -322,7 +302,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             PC/PC-7300 harddisker, harddiskbilder og deres 
             filsystemer
           </para>
-          <indexterm zone="s4-3b1-pc7300 libs4">
+          <indexterm zone="sysv-fsmod libs4">
             <primary sortas="c-libs4">libs4</primary>
           </indexterm>
         </listitem>
